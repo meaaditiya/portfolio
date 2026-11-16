@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -23,8 +23,6 @@ import Document from './pages/document.jsx';
 import Forbidden from './components/Forbidden.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import ReferJobSection from './pages/Referjobsection.jsx';
-import "./api/globalFetch";
-import { setFetchNavigator } from "./api/globalFetch";
 
 const AppContent = () => {
   const visitorData = useVisitorTracking();
@@ -68,8 +66,8 @@ const AppContent = () => {
             <Route path="/access/:id" element={<AccessRedirect />} />
             <Route path="/forbidden" element={<Forbidden />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="*" element={<NotFound/>}/>
             <Route path="/referme" element={<ReferJobSection />} />
+            <Route path="*" element={<NotFound/>}/>
           </Routes>
         </main>
         
@@ -147,20 +145,11 @@ const AccessRedirect = () => {
   return redirectPath ? <Navigate to={redirectPath} replace /> : null;
 };
 
-const NavigatorWrapper = () => {
-  const navigate = useNavigate();
-  React.useEffect(() => {
-    setFetchNavigator(navigate);
-  }, []);
-  return <AppContent />;
-};
-
-
 const App = () => {
   return (
     <Router>
       <ScrollToTop />
-      <NavigatorWrapper />
+      <AppContent />
     </Router>
   );
 };
